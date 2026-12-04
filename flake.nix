@@ -32,7 +32,7 @@
     };
 
     # General theming
-    stylix.url = "github:nix-community/stylix";
+    stylix.url = "github:nix-community/stylix/release-26.11";
 
     # Run windows apps in Docker
     winapps = {
