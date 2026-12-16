@@ -33,6 +33,15 @@
   boot.initrd.luks.devices."luks-3315d2a5-77b5-4ca1-b516-3715f606ce18".device =
     "/dev/disk/by-uuid/3315d2a5-77b5-4ca1-b516-3715f606ce18";
 
+  # Boot splashscreen
+  stylix.targets.plymouth.enable = false;
+  boot = {
+    plymouth.enable = true;
+
+    kernelParams = [ "quiet" ];
+    loader.timeout = 0;
+  };
+
   # Networking setup
   networking.hostName = "pdb-spectre";
   networking.networkmanager = {
