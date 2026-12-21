@@ -54,6 +54,7 @@ in
 
         default = [
           "steam"
+          "org.kde.merkuro.contact.applet"
           "org.kde.plasma.brightness"
           "org.kde.plasma.clipboard"
           "org.kde.plasma.notifications"
