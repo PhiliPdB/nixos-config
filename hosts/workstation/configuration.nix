@@ -31,7 +31,7 @@
   ];
 
   # Set latest kernel
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
