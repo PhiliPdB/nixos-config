@@ -18,7 +18,6 @@ The folder structure of the project is as follows:
 ├── modules/        <- General nix modules for reusable configuration between hosts
 │   ├── system/     <- NixOS configuration modules
 │   └── user/       <- Home manager configuration modules
-├── scripts/        <- Some maybe useful scripts
 ├── themes/         <- Extra theming configuration and definitions
 └── wallpapers/     <- Provided wallpapers
 ```
