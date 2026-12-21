@@ -1,17 +1,17 @@
-{ inputs, user, ... }:
-let
-  cfgBaseDir = inputs.self.outputs.homeModules.default;
-in
+{ user, ... }:
 {
-  imports = map (p: cfgBaseDir + p) [
+  imports = map (p: ../../modules/user + p) [
     /git.nix
     /gpg.nix
     /nix-scripts.nix
+    # Applications
     /applications/btop.nix
-    /terminal
+    # Dev environment
     /development
     /development/lua.nix
     /development/nix.nix
+    # Terminal
+    /terminal
   ];
 
   # Home Manager needs a bit of information about you and the paths it should

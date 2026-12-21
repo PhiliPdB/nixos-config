@@ -167,7 +167,6 @@
         system: deployLib: deployLib.deployChecks self.deploy
       ) inputs.deploy-rs.lib;
 
-      homeModules.default = ./modules/user;
       dotfiles.default = ./dotfiles;
     };
 }

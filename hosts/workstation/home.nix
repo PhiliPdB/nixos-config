@@ -4,16 +4,20 @@
     /git.nix
     /gpg.nix
     /nix-scripts.nix
+    # Applications
     /applications/btop.nix
     /applications/konsole.nix
     /applications/office.nix
     /applications/opencode.nix
     /applications/proton.nix
+    # Desktop environment
     /desktop
     /desktop/plasma.nix
+    # Dev environment
     /development
     /development/lua.nix
     /development/nix.nix
+    # Terminal config
     /terminal
   ];
 
