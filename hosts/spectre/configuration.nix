@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   inputs,
   user,
@@ -11,7 +10,6 @@
     # Generated hardware config
     ./hardware-configuration.nix
 
-    inputs.lanzaboote.nixosModules.lanzaboote
     inputs.home-manager.nixosModules.default
   ]
   ++ map (p: ../../modules/system + p) [
@@ -20,6 +18,9 @@
     /fonts.nix
     # System applications
     /applications/firefox.nix
+    # Boot options
+    /boot/lanzaboote.nix # Secure boot
+    /boot/plymouth.nix
     # Desktop
     /desktop/plasma.nix
     # Hardware
@@ -27,27 +28,8 @@
     /hardware/graphics/intel.nix
   ];
 
-  # Disable systemd-boot because lanzaboot replaces it.
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.systemd-boot.consoleMode = "max";
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.lanzaboote = {
-    enable = true;
-    pkiBundle = "/var/lib/sbctl";
-  };
-
   boot.initrd.luks.devices."luks-3315d2a5-77b5-4ca1-b516-3715f606ce18".device =
     "/dev/disk/by-uuid/3315d2a5-77b5-4ca1-b516-3715f606ce18";
-
-  # Boot splashscreen
-  stylix.targets.plymouth.enable = false;
-  boot = {
-    plymouth.enable = true;
-
-    kernelParams = [ "quiet" ];
-    loader.timeout = 0;
-  };
 
   # Networking setup
   networking.hostName = "pdb-spectre";
