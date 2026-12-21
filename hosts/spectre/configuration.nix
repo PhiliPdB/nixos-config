@@ -13,14 +13,18 @@
 
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.home-manager.nixosModules.default
-
-    ../../modules/system/common.nix
-    ../../modules/system/docker.nix
-    ../../modules/system/fonts.nix
-    ../../modules/system/applications/firefox.nix
-    ../../modules/system/desktop/plasma.nix
-    ../../modules/system/hardware/audio.nix
-    ../../modules/system/hardware/graphics/intel.nix
+  ]
+  ++ map (p: ../../modules/system + p) [
+    /common.nix
+    /docker.nix
+    /fonts.nix
+    # System applications
+    /applications/firefox.nix
+    # Desktop
+    /desktop/plasma.nix
+    # Hardware
+    /hardware/audio.nix
+    /hardware/graphics/intel.nix
   ];
 
   # Disable systemd-boot because lanzaboot replaces it.

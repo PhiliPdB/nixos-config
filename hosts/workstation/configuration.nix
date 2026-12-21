@@ -11,18 +11,23 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
-
-    ../../modules/system/common.nix
-    ../../modules/system/docker.nix
-    ../../modules/system/fonts.nix
-    ../../modules/system/applications/firefox.nix
-    ../../modules/system/applications/steam.nix
-    ../../modules/system/applications/via.nix
-    ../../modules/system/applications/winapps.nix
-    ../../modules/system/desktop/plasma.nix
-    ../../modules/system/hardware/audio.nix
-    ../../modules/system/hardware/graphics/nvidia.nix
-    ../../modules/system/services/ssh.nix
+  ]
+  ++ map (p: ../../modules/system + p) [
+    /common.nix
+    /docker.nix
+    /fonts.nix
+    # System applications
+    /applications/firefox.nix
+    /applications/steam.nix
+    /applications/via.nix
+    /applications/winapps.nix
+    # Desktop
+    /desktop/plasma.nix
+    # Hardware
+    /hardware/audio.nix
+    /hardware/graphics/nvidia.nix
+    # Services
+    /services/ssh.nix
   ];
 
   # Set latest kernel
