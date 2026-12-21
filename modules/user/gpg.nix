@@ -1,16 +1,23 @@
-{ lib, sysCfg, pkgs, ... }:
-let
-  displayManager = if sysCfg.desktop.enable then sysCfg.desktop.manager else null;
-in
 {
-  programs.gpg.enable = true;
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  options.cfg.gpg = {
+    pinentryPkg = lib.mkPackageOption pkgs "pinentry" {
+      default = "pinentry-tty";
+    };
+  };
 
-  services.gpg-agent = {
-    enable = true;
-    pinentry.package = lib.mkDefault (
-      if displayManager == "plasma" then pkgs.pinentry-qt
-      else pkgs.pinentry-tty
-    );
-    enableSshSupport = true;
+  config = {
+    programs.gpg.enable = true;
+
+    services.gpg-agent = {
+      enable = true;
+      pinentry.package = config.cfg.gpg.pinentryPkg;
+      enableSshSupport = true;
+    };
   };
 }

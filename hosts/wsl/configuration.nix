@@ -1,15 +1,16 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-# NixOS-WSL specific options are documented on the NixOS-WSL repository:
-# https://github.com/nix-community/NixOS-WSL
-
-{ config, pkgs, inputs, user, meta, ... }:
+{
+  pkgs,
+  inputs,
+  user,
+  meta,
+  ...
+}:
 
 {
   imports = [
     inputs.home-manager.nixosModules.default
+
+    ../../modules/system/common.nix
   ];
 
   wsl = {
@@ -20,9 +21,6 @@
       automount.options = "metadata";
     };
   };
-
-  # Do not enable any desktop related settings
-  cfg.desktop.enable = false;
 
   # User config
   users.users.${user.username} = {
@@ -35,17 +33,12 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    sharedModules = [
-      inputs.plasma-manager.homeModules.plasma-manager
-    ];
 
     users = {
       ${user.username} = import ./home.nix;
     };
     extraSpecialArgs = {
       inherit inputs user meta;
-      # Share custom system config
-      sysCfg = config.cfg;
     };
   };
 

@@ -1,4 +1,9 @@
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 {
   # Enable garbage collection
   nix.gc = {
@@ -32,13 +37,12 @@
 
   # Enable nh
   programs.nh = {
-    enable = true;
+    enable = lib.mkDefault true;
     flake = "/home/${user.username}/nixos-config";
   };
 
   environment.systemPackages = with pkgs; [
     dix
-    # Expose nix-output-monitor for a nicer build output
     nix-output-monitor
   ];
 }

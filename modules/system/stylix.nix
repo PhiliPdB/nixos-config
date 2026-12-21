@@ -1,4 +1,10 @@
-{ pkgs, meta, inputs, ... }: {
+{
+  pkgs,
+  meta,
+  inputs,
+  ...
+}:
+{
   imports = [
     inputs.stylix.nixosModules.stylix
   ];

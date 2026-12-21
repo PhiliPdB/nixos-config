@@ -95,7 +95,6 @@
             modules = [
               inputs.disko.nixosModules.default
               ./hosts/cloud/configuration.nix
-              ./modules/system
             ];
           };
         spectre =
@@ -113,7 +112,6 @@
             modules = [
               (unstable-overlay system)
               ./hosts/spectre/configuration.nix
-              ./modules/system
             ];
           };
         workstation =
@@ -131,7 +129,6 @@
             modules = [
               (unstable-overlay system)
               ./hosts/workstation/configuration.nix
-              ./modules/system
             ];
           };
         wsl =
@@ -150,14 +147,6 @@
               inputs.nixos-wsl.nixosModules.default
               (unstable-overlay system)
               ./hosts/wsl/configuration.nix
-              # Import the relevant common config
-              # TODO: Update config so this can be ./modules/system
-              ./modules/system/applications
-              ./modules/system/desktop
-              ./modules/system/localization.nix
-              ./modules/system/nixos.nix
-              ./modules/system/stylix.nix
-              ./modules/system/system-packages.nix
             ];
           };
       };

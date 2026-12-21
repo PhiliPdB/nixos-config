@@ -1,10 +1,5 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 {
   lib,
-  config,
   pkgs,
   inputs,
   user,
@@ -18,6 +13,14 @@
 
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.home-manager.nixosModules.default
+
+    ../../modules/system/common.nix
+    ../../modules/system/docker.nix
+    ../../modules/system/fonts.nix
+    ../../modules/system/applications/firefox.nix
+    ../../modules/system/desktop/plasma.nix
+    ../../modules/system/hardware/audio.nix
+    ../../modules/system/hardware/graphics/intel.nix
   ];
 
   # Disable systemd-boot because lanzaboot replaces it.
@@ -67,25 +70,6 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
-  # Set the desktop environment
-  cfg.desktop = {
-    enable = true;
-    manager = "plasma";
-  };
-
-  # Hardware graphics
-  hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-    ];
-  };
-
-  services.xserver.videoDrivers = [ "modesetting" ];
-
-  # Setup audio
-  cfg.hardware.audio.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${user.username} = {
     isNormalUser = true;
@@ -104,7 +88,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    sharedModules = lib.mkIf (config.cfg.desktop.manager == "plasma") [
+    sharedModules = [
       inputs.plasma-manager.homeModules.plasma-manager
     ];
 
@@ -114,8 +98,6 @@
     # also pass the inputs to home-manager modules
     extraSpecialArgs = {
       inherit inputs user meta;
-      # Share custom system config
-      sysCfg = config.cfg;
     };
   };
 
@@ -123,19 +105,6 @@
   nixpkgs.config = {
     # Allow unfree packages
     allowUnfree = true;
-  };
-
-  # Enable Docker/Podman related tools
-  cfg.docker.enable = true;
-
-  # Setup fonts
-  cfg.fonts.enable = true;
-
-  # Setup system programs
-  cfg.programs = {
-    steam.enable = false;
-    via.enable = false;
-    winapps.enable = false;
   };
 
   environment.systemPackages = with pkgs; [

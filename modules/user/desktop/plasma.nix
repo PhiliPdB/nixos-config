@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  sysCfg,
   user,
   meta,
   ...
@@ -63,7 +62,7 @@ in
     };
   };
 
-  config = lib.mkIf (sysCfg.desktop.enable && sysCfg.desktop.manager == "plasma") {
+  config = {
     # Disable stylix theming for KDE Plasma
     stylix.targets.kde.enable = false;
 

@@ -1,13 +1,19 @@
-{
-  inputs,
-  user,
-  pkgs,
-  ...
-}:
-
+{ user, pkgs, ... }:
 {
   imports = [
-    inputs.self.outputs.homeModules.default
+    ../../modules/user/git.nix
+    ../../modules/user/gpg.nix
+    ../../modules/user/nix-scripts.nix
+    ../../modules/user/applications/btop.nix
+    ../../modules/user/applications/konsole.nix
+    ../../modules/user/applications/office.nix
+    ../../modules/user/applications/proton.nix
+    ../../modules/user/desktop
+    ../../modules/user/desktop/plasma.nix
+    ../../modules/user/development
+    ../../modules/user/development/lua.nix
+    ../../modules/user/development/nix.nix
+    ../../modules/user/terminal
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -24,12 +30,6 @@
   # release notes.
   home.stateVersion = "24.11"; # Please read the comment before changing.
 
-  # Setup programs
-  cfg.programs = {
-    office.enable = true;
-    proton.enable = true;
-  };
-
   # Set plasma options
   cfg.plasma = {
     pinnedItems = [
@@ -37,6 +37,8 @@
       "preferred://browser"
     ];
   };
+
+  cfg.gpg.pinentryPkg = pkgs.pinentry-qt;
 
   # The home.packages option allows you to install Nix packages into your
   # environment.

@@ -1,4 +1,3 @@
-{ ... }:
 {
   programs.vim = {
     enable = true;
