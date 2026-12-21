@@ -1,19 +1,20 @@
 { user, pkgs, ... }:
 {
-  imports = [
-    ../../modules/user/git.nix
-    ../../modules/user/gpg.nix
-    ../../modules/user/nix-scripts.nix
-    ../../modules/user/applications/btop.nix
-    ../../modules/user/applications/konsole.nix
-    ../../modules/user/applications/office.nix
-    ../../modules/user/applications/proton.nix
-    ../../modules/user/desktop
-    ../../modules/user/desktop/plasma.nix
-    ../../modules/user/development
-    ../../modules/user/development/lua.nix
-    ../../modules/user/development/nix.nix
-    ../../modules/user/terminal
+  imports = map (p: ../../modules/user + p) [
+    /git.nix
+    /gpg.nix
+    /nix-scripts.nix
+    /applications/btop.nix
+    /applications/konsole.nix
+    /applications/office.nix
+    /applications/opencode.nix
+    /applications/proton.nix
+    /desktop
+    /desktop/plasma.nix
+    /development
+    /development/lua.nix
+    /development/nix.nix
+    /terminal
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
