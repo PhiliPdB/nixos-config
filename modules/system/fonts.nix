@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   fonts.packages = with pkgs; [
+    corefonts
     fira-code
     fira-code-symbols
     nerd-fonts.dejavu-sans-mono
